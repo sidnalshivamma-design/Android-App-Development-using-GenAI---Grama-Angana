@@ -1,0 +1,10 @@
+{
+  "name": "Grama-Angana",
+  "description": "A smart village community hall management app for checking hall availability, requesting bookings, viewing events, and contributing to maintenance funds.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

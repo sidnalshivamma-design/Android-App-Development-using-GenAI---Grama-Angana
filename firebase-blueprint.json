@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Application user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["citizen", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Hall booking request",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "eventType": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "slot": { "type": "string", "enum": ["morning", "afternoon", "evening"] },
+        "purpose": { "type": "string" },
+        "peopleCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "slot", "status"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Community event",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "organizer": { "type": "string" },
+        "image": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "date"]
+    },
+    "MaintenanceTask": {
+      "title": "Maintenance Task",
+      "description": "Crowdfunding goal for hall maintenance",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "goalAmount": { "type": "number" },
+        "collectedAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "contributors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "amount": { "type": "number" },
+              "uid": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "goalAmount", "collectedAmount", "status"]
+    },
+    "KeyHolder": {
+      "title": "Key Holder",
+      "description": "Contact person for hall keys",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "busy"] }
+      },
+      "required": ["name", "phone", "availabilityStatus"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Booking requests and history"
+    },
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Community events"
+    },
+    "/maintenance/{taskId}": {
+      "schema": "MaintenanceTask",
+      "description": "Maintenance crowdfunding tasks"
+    },
+    "/keyHolders/{holderId}": {
+      "schema": "KeyHolder",
+      "description": "Key holder contact information"
+    }
+  }
+}
